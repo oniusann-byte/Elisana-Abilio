@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Elisana Batista Abilio Vitor - Psicóloga Clínica. Psicoterapia para adolescentes. Terapia Cognitivo-Comportamental (TCC) e Análise do Comportamento.">
+    <title>Elisana Batista Abilio Vitor | Psicóloga Clínica</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#f4f7f4', 100: '#e4ebe4', 200: '#cbd9cb', 300: '#a7c0a7',
+                            400: '#7ea17e', 500: '#5e855e', 600: '#486948', 700: '#3b543b',
+                            800: '#314431', 900: '#293929',
+                        },
+                        beige: {
+                            50: '#fdfbf7', 100: '#f8f4eb', 200: '#efe6d5',
+                            300: '#e3d2b8', 400: '#d4b996', 500: '#c6a27a',
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #fdfbf7;
+            color: #292524;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .animation-delay-2000 { animation-delay: 2s; }
+        
+        /* Classes para animação de scroll */
+        .fade-up { opacity: 0; transform: translateY(20px); transition: all 0.8s ease-out; }
+        .fade-left { opacity: 0; transform: translateX(-20px); transition: all 0.8s ease-out; }
+        .fade-right { opacity: 0; transform: translateX(20px); transition: all 0.8s ease-out; }
+        .fade-scale { opacity: 0; transform: scale(0.95); transition: all 0.8s ease-out; }
+        
+        .visible { opacity: 1; transform: translate(0) scale(1); }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent py-6">
+        <div class="container mx-auto px-4 md:px-6 max-w-7xl flex items-center justify-between">
+            <a href="#inicio" class="text-xl md:text-2xl font-serif font-medium text-primary-800">
+                Elisana Batista
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center gap-8">
+                <ul class="flex items-center gap-6">
+                    <li><a href="#inicio" class="text-sm font-medium text-stone-600 hover:text-primary-600 transition-colors">Início</a></li>
+                    <li><a href="#sobre" class="text-sm font-medium text-stone-600 hover:text-primary-600 transition-colors">Sobre</a></li>
+                    <li><a href="#areas" class="text-sm font-medium text-stone-600 hover:text-primary-600 transition-colors">Área de Atuação</a></li>
+                    <li><a href="#abordagem" class="text-sm font-medium text-stone-600 hover:text-primary-600 transition-colors">Abordagem</a></li>
+                    <li><a href="#como-funciona" class="text-sm font-medium text-stone-600 hover:text-primary-600 transition-colors">Como Funciona</a></li>
+                </ul>
+                <a href="#contato" class="bg-primary-600 hover:bg-primary-700 text-white px-5 py-2.5 rounded-full text-sm font-medium transition-colors">
+                    Agendar Consulta
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-btn" class="md:hidden p-2 text-stone-600" aria-label="Toggle menu">
+                <svg id="icon-menu" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                <svg id="icon-close" class="hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+        </div>
+
+        <!-- Mobile Nav -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 right-0 bg-white border-t border-stone-100 shadow-lg py-4 px-4 flex-col gap-4">
+            <ul class="flex flex-col gap-4">
+                <li><a href="#inicio" class="mobile-link block text-base font-medium text-stone-600 hover:text-primary-600">Início</a></li>
+                <li><a href="#sobre" class="mobile-link block text-base font-medium text-stone-600 hover:text-primary-600">Sobre</a></li>
+                <li><a href="#areas" class="mobile-link block text-base font-medium text-stone-600 hover:text-primary-600">Área de Atuação</a></li>
+                <li><a href="#abordagem" class="mobile-link block text-base font-medium text-stone-600 hover:text-primary-600">Abordagem</a></li>
+                <li><a href="#como-funciona" class="mobile-link block text-base font-medium text-stone-600 hover:text-primary-600">Como Funciona</a></li>
+            </ul>
+            <a href="#contato" class="mobile-link bg-primary-600 hover:bg-primary-700 text-white px-5 py-3 rounded-full text-center text-sm font-medium transition-colors mt-2">
+                Agendar Consulta
+            </a>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <!-- Hero -->
+        <section id="inicio" class="relative min-h-screen flex items-center pt-20 overflow-hidden bg-beige-50">
+            <div class="absolute top-0 right-0 w-1/2 h-full bg-primary-50 rounded-bl-[100px] -z-10 opacity-50 hidden lg:block"></div>
+            <div class="absolute -top-24 -left-24 w-96 h-96 bg-beige-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+            <div class="absolute top-1/2 -right-24 w-96 h-96 bg-primary-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+
+            <div class="container mx-auto px-4 md:px-6 max-w-7xl">
+                <div class="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+                    <div class="max-w-2xl fade-up">
+                        <span class="inline-block py-1 px-3 rounded-full bg-primary-100 text-primary-800 text-sm font-medium mb-6">
+                            Psicologia Clínica Baseada em Evidências
+                        </span>
+                        <h1 class="text-4xl md:text-5xl lg:text-6xl font-serif text-stone-800 leading-tight mb-6">
+                            Cuidar da saúde emocional é um passo essencial para uma vida mais equilibrada.
+                        </h1>
+                        <p class="text-lg text-stone-600 mb-8 leading-relaxed max-w-xl">
+                            Sou Elisana Batista Abilio Vitor, psicóloga clínica. Ofereço um espaço de acolhimento e transformação através da Terapia Cognitivo-Comportamental.
+                        </p>
+                        
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <a href="#contato" class="inline-flex items-center justify-center gap-2 bg-primary-600 hover:bg-primary-700 text-white px-8 py-4 rounded-full text-base font-medium transition-all hover:shadow-lg hover:-translate-y-0.5">
+                                Agende sua consulta
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                            </a>
+                            <a href="#sobre" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-stone-50 text-stone-800 border border-stone-200 px-8 py-4 rounded-full text-base font-medium transition-all">
+                                Conheça meu trabalho
+                            </a>
+                        </div>
+
+                       </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="sobre" class="py-24 bg-white">
+            <div class="container mx-auto px-4 md:px-6 max-w-7xl">
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div class="relative order-2 lg:order-1 fade-left">
+                        <div class="aspect-square rounded-full overflow-hidden border-8 border-beige-50 shadow-xl max-w-md mx-auto">
+                            <img src="https://i.imgur.com/gCkh5yr.jpeg"Sessão de terapia" class="object-cover w-full h-full" referrerpolicy="no-referrer" />
+                        </div>
+                    </div>
+
+                    <div class="order-1 lg:order-2 fade-right">
+                        <h2 class="text-3xl md:text-4xl font-serif text-stone-800 mb-6">Sobre Mim</h2>
+                        <div class="space-y-4 text-stone-600 leading-relaxed">
+                            <p>Olá! Sou <strong>Elisana Batista Abilio Vitor</strong>, psicóloga clínica (CRP 06/192152), dedicada a promover saúde mental, autoconhecimento e qualidade de vida por meio de uma prática ética, acolhedora e baseada em evidências científicas.</p>
+                            <p>Acredito que o processo terapêutico vai além do alívio dos sintomas: é um espaço de desenvolvimento pessoal, compreensão das próprias emoções e construção de estratégias para lidar com os desafios da vida de forma mais saudável e equilibrada.</p>
+                            <p>Atuo no atendimento de adultos, oferecendo uma escuta qualificada e um ambiente seguro para que cada pessoa possa compreender sua história, fortalecer seus recursos emocionais e desenvolver recursos para enfrentar as demandas do dia a dia com mais equilíbrio emocional.</p>
+			<p>Sou pós-graduanda em Terapia Cognitivo-Comportamental pela Pontifícia Universidade Católica do Paraná (PUC-PR), buscando constante atualização profissional para oferecer intervenções fundamentadas nas melhores evidências científicas disponíveis.</p>
+			<p>Meu compromisso é caminhar ao lado de cada paciente com respeito, empatia e profissionalismo, contribuindo para a construção de uma vida com mais significado, bem-estar e qualidade de vida.</p>
+                        </div>
+
+                        <div class="mt-10 grid sm:grid-cols-3 gap-6">
+                            <div class="flex flex-col items-start">
+                                <div class="w-12 h-12 rounded-full bg-primary-50 flex items-center justify-center text-primary-600 mb-4">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                                </div>
+                                <h3 class="font-medium text-stone-800 mb-2">Acolhimento</h3>
+                                <p class="text-sm text-stone-500">Um espaço seguro e livre de julgamentos.</p>
+                            </div>
+                            <div class="flex flex-col items-start">
+                                <div class="w-12 h-12 rounded-full bg-primary-50 flex items-center justify-center text-primary-600 mb-4">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                                </div>
+                                <h3 class="font-medium text-stone-800 mb-2">Ciência</h3>
+                                <p class="text-sm text-stone-500">Práticas baseadas em evidências científicas.</p>
+                            </div>
+                            <div class="flex flex-col items-start">
+                                <div class="w-12 h-12 rounded-full bg-primary-50 flex items-center justify-center text-primary-600 mb-4">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2-1 4-2 7-2 2.5 0 4.5 1 6.5 2a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+                                </div>
+                                <h3 class="font-medium text-stone-800 mb-2">Ética</h3>
+                                <p class="text-sm text-stone-500">Sigilo absoluto e respeito à sua história.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Areas -->
+
+<section id="areas" class="py-24 bg-beige-50">
+    <div class="container mx-auto px-4 md:px-6 max-w-7xl">
+        <div class="text-center max-w-2xl mx-auto mb-16 fade-up">
+            <h2 class="text-3xl md:text-4xl font-serif text-stone-800 mb-4">Área de Atuação</h2>
+            <p class="text-stone-600">Ofereço acompanhamento psicológico especializado para diferentes fases da vida e necessidades específicas.</p>
+        </div>
+
+    <div class="flex justify-center">
+
+
+    </div>
+</div>
+        <!-- Area 1 -->
+        <div class="bg-white p-8 rounded-2xl shadow-sm border border-stone-100 hover:shadow-md transition-shadow fade-up text-center max-w-md mx-auto">
+    <div class="w-14 h-14 rounded-xl bg-primary-50 text-primary-600 flex items-center justify-center mb-6 mx-auto">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+        </svg>
+    </div>
+
+<h3 class="text-xl font-medium text-stone-800 mb-3">
+    Psicoterapia para Adultos
+</h3>
+
+<p class="text-stone-600 leading-relaxed">
+    Atendimento para ansiedade, estresse, dificuldades emocionais, autoconhecimento, relacionamentos e desenvolvimento pessoal.
+</p>
+
+
+</div>
+
+        </div>
+    </div>
+</div>
+</section>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Approach -->
+        <section id="abordagem" class="py-24 bg-primary-800 text-white">
+            <div class="container mx-auto px-4 md:px-6 max-w-7xl">
+                <div class="text-center max-w-3xl mx-auto mb-16 fade-up">
+                    <h2 class="text-3xl md:text-4xl font-serif mb-6">Abordagem Terapêutica</h2>
+                    <p class="text-primary-100 text-lg leading-relaxed">
+                        Meu trabalho é fundamentado em abordagens científicas comprovadas, focadas em entender como pensamos, sentimos e agimos, para promover mudanças positivas e duradouras.
+                    </p>
+                </div>
+
+                <div class="bg-primary-900/50 p-8 md:p-10 rounded-3xl border border-primary-700 fade-up max-w-xl mx-auto">
+    <div class="w-16 h-16 rounded-2xl bg-primary-700 flex items-center justify-center text-primary-100 mb-8 mx-auto">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1.3.5 2.6 1.5 3.5.8.8 1.3 1.5 1.5 2.5"/>
+            <path d="M9 18h6"/>
+            <path d="M10 22h4"/>
+        </svg>
+    </div>
+
+<h3 class="text-2xl font-serif mb-4">
+    Terapia Cognitivo-Comportamental (TCC)
+</h3>
+
+<div class="space-y-4 text-primary-100 leading-relaxed">
+    <p>A TCC é uma abordagem prática e focada no presente. Ela parte do princípio de que a forma como interpretamos os acontecimentos afeta diretamente como nos sentimos e como agimos.</p>
+
+    <p>Na terapia, trabalhamos juntos para identificar padrões de pensamento negativos ou disfuncionais e substituí-los por formas mais realistas e saudáveis de encarar as situações, aliviando o sofrimento emocional.</p>
+</div>
+
+
+</div>
+
+                                 </div>
+                             </div>
+                           </div>
+                       </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section id="como-funciona" class="py-24 bg-white">
+            <div class="container mx-auto px-4 md:px-6 max-w-7xl">
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div class="fade-left">
+                        <h2 class="text-3xl md:text-4xl font-serif text-stone-800 mb-6">Como Funciona o Atendimento?</h2>
+                        <p class="text-stone-600 leading-relaxed mb-10">
+                            O processo terapêutico é uma jornada de autoconhecimento e transformação. A continuidade e o comprometimento são essenciais para alcançarmos os resultados desejados.
+                        </p>
+
+                        <div class="space-y-8">
+                            <div class="flex gap-4">
+                                <div class="flex-shrink-0 w-12 h-12 rounded-full bg-beige-100 flex items-center justify-center text-primary-700">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-medium text-stone-800 mb-2">A Primeira Sessão</h3>
+                                    <p class="text-stone-600">Um momento de acolhimento para nos conhecermos, entender suas necessidades e definir os objetivos do acompanhamento.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="flex-shrink-0 w-12 h-12 rounded-full bg-beige-100 flex items-center justify-center text-primary-700">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-medium text-stone-800 mb-2">Duração e Frequência</h3>
+                                    <p class="text-stone-600">As sessões duram cerca de 50 minutos e, geralmente, ocorrem semanalmente, garantindo a continuidade do processo.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="flex-shrink-0 w-12 h-12 rounded-full bg-beige-100 flex items-center justify-center text-primary-700">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2" ry="2"/></svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-medium text-stone-800 mb-2">Modalidades</h3>
+                                    <p class="text-stone-600">Atendimentos online para todo o Brasil, oferecendo flexibilidade e conforto para você.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="flex-shrink-0 w-12 h-12 rounded-full bg-beige-100 flex items-center justify-center text-primary-700">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-medium text-stone-800 mb-2">Ética e Sigilo</h3>
+                                    <p class="text-stone-600">Garantia de total confidencialidade e respeito à sua história, seguindo rigorosamente o código de ética profissional.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative fade-scale">
+                        <div class="aspect-[4/3] rounded-3xl overflow-hidden shadow-xl">
+                            <img src="https://i.imgur.com/QefkQ6x.png" alt="Consultório de psicologia" class="object-cover w-full h-full" referrerpolicy="no-referrer" />
+                        </div>
+                        <div class="absolute -bottom-8 -left-8 w-48 h-48 bg-primary-100 rounded-full -z-10"></div>
+                        <div class="absolute -top-8 -right-8 w-32 h-32 bg-beige-200 rounded-full -z-10"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contato" class="py-24 bg-beige-100">
+            <div class="container mx-auto px-4 md:px-6 max-w-7xl">
+                <div class="grid lg:grid-cols-2 gap-16">
+                    <div class="fade-up">
+                        <h2 class="text-3xl md:text-4xl font-serif text-stone-800 mb-6">Dê o primeiro passo</h2>
+                        <p class="text-stone-600 leading-relaxed mb-10">
+                            Estou aqui para ajudar. Entre em contato para tirar dúvidas ou agendar sua primeira sessão. Será um prazer acompanhar você nessa jornada.
+                        </p>
+
+                        <div class="space-y-6 mb-10">
+                            <a href="https://wa.me/5511999999999" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-stone-100 group">
+                                <div class="w-12 h-12 rounded-full bg-[#25D366]/10 flex items-center justify-center text-[#25D366] group-hover:bg-[#25D366] group-hover:text-white transition-colors">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-stone-500">WhatsApp</p>
+                                    <p class="font-medium text-stone-800">Agendar via WhatsApp</p>
+                                </div>
+                            </a>
+
+                            <a href="https://instagram.com/elisana.psico" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-stone-100 group">
+                                <div class="w-12 h-12 rounded-full bg-[#E1306C]/10 flex items-center justify-center text-[#E1306C] group-hover:bg-[#E1306C] group-hover:text-white transition-colors">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-stone-500">Instagram</p>
+                                    <p class="font-medium text-stone-800">@elisana.psico</p>
+                                </div>
+                            </a>
+
+                            <div class="flex items-center gap-4 p-4 bg-white rounded-2xl shadow-sm border border-stone-100">
+                                <div class="w-12 h-12 rounded-full bg-primary-50 flex items-center justify-center text-primary-600">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-stone-500">Atendimento</p>
+                                    <p class="font-medium text-stone-800">Online</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-8 md:p-10 rounded-3xl shadow-lg border border-stone-100 fade-up" style="transition-delay: 0.2s;">
+                        <h3 class="text-2xl font-serif text-stone-800 mb-6">Envie uma mensagem</h3>
+                        <form class="space-y-6" onsubmit="event.preventDefault(); alert('Formulário enviado com sucesso!');">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-stone-700 mb-2">Nome completo</label>
+                                <input type="text" id="name" class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all bg-stone-50 focus:bg-white" placeholder="Seu nome">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-stone-700 mb-2">E-mail</label>
+                                <input type="email" id="email" class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all bg-stone-50 focus:bg-white" placeholder="seu@email.com">
+                            </div>
+                            <div>
+                                <label for="message" class="block text-sm font-medium text-stone-700 mb-2">Mensagem</label>
+                                <textarea id="message" rows="4" class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all bg-stone-50 focus:bg-white resize-none" placeholder="Como posso ajudar?"></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-primary-600 hover:bg-primary-700 text-white font-medium py-4 rounded-xl transition-colors">
+                                Enviar Mensagem
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-stone-400 py-12">
+        <div class="container mx-auto px-4 md:px-6 max-w-7xl">
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <h3 class="text-xl font-serif text-white mb-4">Elisana Batista Abilio Vitor</h3>
+                    <p class="text-sm leading-relaxed max-w-xs">
+                        Psicóloga Clínica especialista em Terapia Cognitivo-Comportamental.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-medium mb-4">Navegação</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#inicio" class="hover:text-white transition-colors">Início</a></li>
+                        <li><a href="#sobre" class="hover:text-white transition-colors">Sobre Mim</a></li>
+                        <li><a href="#areas" class="hover:text-white transition-colors">Área de Atuação</a></li>
+                        <li><a href="#abordagem" class="hover:text-white transition-colors">Abordagem</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-medium mb-4">Contato</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li>Atendimento - Online</li>
+                        <li>CRP: 06/192152</li>
+                        <li><a href="#contato" class="hover:text-white transition-colors">Agendar Consulta</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-stone-800 pt-8 flex flex-col md:flex-row items-center justify-between text-xs">
+                <p>&copy; <span id="year"></span> Elisana Batista Abilio Vitor. Todos os direitos reservados.</p>
+                <p class="flex items-center gap-1 mt-4 md:mt-0">
+                    Feito com <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary-500"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg> para cuidar de você.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('bg-white/90', 'backdrop-blur-md', 'shadow-sm', 'py-4');
+                navbar.classList.remove('bg-transparent', 'py-6');
+            } else {
+                navbar.classList.add('bg-transparent', 'py-6');
+                navbar.classList.remove('bg-white/90', 'backdrop-blur-md', 'shadow-sm', 'py-4');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconMenu = document.getElementById('icon-menu');
+        const iconClose = document.getElementById('icon-close');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+            iconMenu.classList.toggle('hidden');
+            iconClose.classList.toggle('hidden');
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMenu);
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (!mobileMenu.classList.contains('hidden')) {
+                    toggleMenu();
+                }
+            });
+        });
+
+        // Scroll Animations (Intersection Observer)
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target); // Anima apenas uma vez
+                }
+            });
+        }, observerOptions);
+
+        // Seleciona todos os elementos com as classes de animação
+        document.querySelectorAll('.fade-up, .fade-left, .fade-right, .fade-scale').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
